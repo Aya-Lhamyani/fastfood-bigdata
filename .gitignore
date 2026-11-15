@@ -1,0 +1,21 @@
+﻿# Données (trop lourdes, à régénérer avec producer.py)
+data/
+*.jsonl
+*.parquet
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Spark / Scala
+metastore_db/
+derby.log
+spark-warehouse/
+target/
+.bsp/
+.idea/
+
+# Système
+.DS_Store
+Thumbs.db
