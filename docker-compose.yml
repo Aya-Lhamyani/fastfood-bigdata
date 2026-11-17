@@ -23,7 +23,7 @@
 
   spark-master:
     image: quay.io/jupyter/pyspark-notebook:spark-3.5.3
-    container_name: spark-master
+    container_name: spark-master-fastfood
     hostname: spark-master
     environment:
       SPARK_DAEMON_MEMORY: 256m
@@ -106,6 +106,7 @@
     volumes:
       - ./notebooks:/home/jovyan/work
       - ./data:/home/jovyan/data
+      - ./src:/home/jovyan/src
     depends_on:
       - spark-master
     networks:
@@ -116,4 +117,5 @@ networks:
 
 volumes:
   minio-data:
+
 
