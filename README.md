@@ -63,8 +63,9 @@ Les données ne sont pas versionnées. Pour les régénérer :
 
 - [x] Partie 1 : cluster
 - [x] Partie 2 : RDD
-- [ ] Partie 3 : Spark SQL et DataFrames
+- [x] Partie 3 : Spark SQL et DataFrames
 - [ ] Partie 4 : Structured Streaming
 - [ ] Partie 5 : pipeline de production
 - [ ] Partie 6 : GraphX et GraphFrames
+
 
