@@ -1,0 +1,36 @@
+[server]
+address = "127.0.0.1"
+port = 8502
+enableStaticServing = true
+showEmailPrompt = false
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showSidebarNavigation = false
+
+[theme]
+base = "light"
+primaryColor = "#047857"
+backgroundColor = "#F4F8F5"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#14261E"
+borderColor = "#D6E2DB"
+baseRadius = "8px"
+headingFont = "Bricolage, sans-serif"
+headingFontSizes = ["2rem", "1.15rem", "1rem"]
+headingFontWeights = [700, 650, 600]
+
+[theme.sidebar]
+backgroundColor = "#0B3B2E"
+secondaryBackgroundColor = "#14523F"
+textColor = "#E3F1E9"
+primaryColor = "#A7E3C4"
+borderColor = "#2A6450"
+
+[[theme.fontFaces]]
+family = "Bricolage"
+url = "app/static/bricolage.woff2"
+weight = "200 800"
