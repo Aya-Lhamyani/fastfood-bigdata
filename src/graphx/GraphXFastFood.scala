@@ -1,3 +1,4 @@
+// Partie 6 : traitement GraphX en Scala (degrés, composantes, PageRank)
 // Partie 6 : analyse du graphe FastFood.ma avec GraphX (Scala / RDD)
 // Lit les sommets et les arêtes exportés en Parquet par le notebook partie6_graphes.ipynb.
 // Lancement : spark-shell -i GraphXFastFood.scala (fait par la section 9 du notebook)
