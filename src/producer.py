@@ -1,4 +1,5 @@
-﻿import argparse
+﻿# Générateur de données FastFood.ma : historique, restaurants et flux Kafka
+import argparse
 import json
 import os
 import random
