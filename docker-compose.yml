@@ -1,4 +1,5 @@
-﻿services:
+﻿# FastFood.ma : Kafka, Spark Master et 2 Workers, MinIO, Jupyter
+services:
   kafka:
     image: apache/kafka:3.7.0
     container_name: kafka
