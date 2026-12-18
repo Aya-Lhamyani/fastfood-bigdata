@@ -1,3 +1,4 @@
+# Point d'entrée de la version en ligne (Streamlit Community Cloud)
 """Version en ligne : la même interface, sur une copie des résultats (dossier donnees)."""
 import os
 import runpy
