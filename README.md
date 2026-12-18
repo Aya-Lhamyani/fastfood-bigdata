@@ -1,3 +1,4 @@
+<!-- FastFood.ma : pipeline temps réel Spark et Kafka -->
 # FastFood.ma : pipeline temps réel Spark + Kafka
 
 Projet Écosystème Big Data 2, EMSI 5ème année (2026-2027).
