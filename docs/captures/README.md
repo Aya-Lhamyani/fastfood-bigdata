@@ -1,3 +1,4 @@
+<!-- Captures et preuves des parties 1 à 6 -->
 # Captures des jalons 1 et 2
 
 | Fichiers | Partie | Contenu |
