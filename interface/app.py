@@ -1,3 +1,4 @@
+# FastFood.ma : tableau de bord Streamlit (vue d'ensemble, retards, livreurs, graphe, pipeline)
 """FastFood.ma : tableau de bord des indicateurs Gold.
 
 Les données viennent de lecture.py, qui lit MinIO directement, sans session Spark.
