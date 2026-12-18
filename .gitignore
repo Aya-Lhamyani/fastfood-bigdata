@@ -1,4 +1,5 @@
-﻿# Données (trop lourdes, à régénérer avec producer.py)
+﻿# Fichiers ignorés par Git
+# Données (trop lourdes, à régénérer avec producer.py)
 data/
 *.jsonl
 *.parquet
