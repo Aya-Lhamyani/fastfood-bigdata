@@ -1,3 +1,4 @@
+# Copie les résultats de MinIO dans en_ligne/donnees pour la version en ligne
 """Copie les résultats de MinIO dans en_ligne/donnees, pour la version en ligne.
 
 À lancer sur le PC, MinIO démarré :  interface\\.venv\\Scripts\\python en_ligne\\exporter.py
