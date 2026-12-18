@@ -1,3 +1,4 @@
+# Dépendances de la version en ligne
 streamlit==1.68.0
 pandas==3.1.2
 pyarrow==26.0.1
