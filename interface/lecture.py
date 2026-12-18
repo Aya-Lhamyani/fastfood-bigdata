@@ -1,3 +1,4 @@
+# Lecture des tables Gold dans MinIO (Delta et Parquet), sans Spark
 """Lecture des tables du projet, dans MinIO ou dans une copie locale (version en ligne).
 
 FASTFOOD_COPIE : dossier d'une copie créée par en_ligne/exporter.py. S'il est absent, on lit MinIO.
