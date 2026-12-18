@@ -287,6 +287,34 @@ def page_annulations():
          "une même commande compte donc dans deux fenêtres.")
 
 
+# ------------------------------------------------------------------ Page : retards de livraison
+def page_retards():
+    entete("Retards", "Temps entre la création d'une commande et sa livraison, calculé sur l'historique.")
+    resultat = charger(lire_delta, "delivery_delay")
+    if not resultat:
+        return
+    retards, _ = resultat
+    total = retards["livraisons"].sum()
+    pct = 100 * retards["en_retard"].sum() / total if total else 0
+    moyenne = (retards["duree_moyenne_min"] * retards["livraisons"]).sum() / total if total else 0
+    pire = retards.loc[retards["retard_pct"].idxmax()]
+    chiffres([("Livraisons en retard", nombre(pct, 1), "%", "schedule"),
+              ("Durée moyenne", nombre(moyenne, 1), "min", "timer"),
+              ("Ville la plus en retard", pire["city"], f"{nombre(pire['retard_pct'], 1)} %", "trending_up"),
+              ("Livraisons analysées", nombre(total), "", "local_shipping")], alerte=True)
+    g, d = st.columns(2, gap="small")
+    with g, panneau("retard_pct", "stretch"):
+        st.subheader("Part des livraisons en retard", anchor=False)
+        barres(retards, "retard_pct", "city", 1, " %", ORANGE, pas=58, repere=pct)
+        note(f"La ligne en pointillés marque la moyenne ({nombre(pct, 1)} %).")
+    with d, panneau("duree", "stretch"):
+        st.subheader("Durée moyenne de livraison (min)", anchor=False)
+        barres(retards, "duree_moyenne_min", "city", 1, pas=58)
+        note("90 % des livraisons durent moins de "
+             f"{nombre(retards['duree_p90_min'].max(), 0)} minutes.")
+    note("Une livraison est en retard quand elle arrive plus de 40 minutes après la commande.")
+
+
 # ------------------------------------------------------------------ Page 3 : livreurs
 def page_livreurs():
     entete("Livreurs", "Activité et sessions de travail. Une session se ferme après 5 minutes sans événement.")
@@ -413,7 +441,7 @@ def reseau(m):
 
 # ------------------------------------------------------------------ Page 5 : pipeline
 TABLES = {"kpi_city_10min": "Commandes et CA par ville", "cancel_rate_sliding": "Taux d'annulation",
-          "courier_sessions": "Sessions des livreurs"}
+          "courier_sessions": "Sessions des livreurs", "delivery_delay": "Retards de livraison"}
 
 
 def page_pipeline():
@@ -457,6 +485,7 @@ def page_pipeline():
 # ------------------------------------------------------------------ Navigation
 pages = [st.Page(page_ensemble, title="Vue d'ensemble", icon=":material/space_dashboard:", default=True),
          st.Page(page_annulations, title="Annulations", icon=":material/cancel:", url_path="annulations"),
+         st.Page(page_retards, title="Retards", icon=":material/schedule:", url_path="retards"),
          st.Page(page_livreurs, title="Livreurs", icon=":material/two_wheeler:", url_path="livreurs"),
          st.Page(page_graphe, title="Graphe", icon=":material/hub:", url_path="graphe"),
          st.Page(page_pipeline, title="Pipeline", icon=":material/account_tree:", url_path="pipeline")]

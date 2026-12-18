@@ -20,7 +20,7 @@ import pyarrow.fs as pafs  # noqa: E402
 
 import lecture  # noqa: E402
 
-DELTA = ["kpi_city_10min", "cancel_rate_sliding", "courier_sessions"]
+DELTA = ["kpi_city_10min", "cancel_rate_sliding", "courier_sessions", "delivery_delay"]
 GRAPHE = ["city_summary", "rankings", "graphx_metrics", "motifs"]
 COUCHES = ["bronze/orders_raw", "silver/orders_clean"]
 
